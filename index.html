@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Risk intelligence | Oversight desk</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#b3ddd6"/><path d="M7 24V15M15 24V7M23 24V11" stroke="#123340" stroke-width="4"/></svg>Oversight desk</strong>
+<span id="mode">Synthetic portfolio</span>
+<a href="https://github.com/JustinRLew/enterprise-risk-intelligence">Source code</a>
+<label class="upload">Open portfolio<input id="upload" type="file" accept=".json" aria-label="Open portfolio"></label></nav></header>
+<main>
+<div class="bar title"><div><small>SECOND-LINE REVIEW</small><h1>Enterprise risk intelligence</h1><p id="asof"></p></div>
+<div class="tools"><button id="brief">Committee brief</button><button class="primary" id="export">Export review</button></div></div>
+<p id="error" role="alert"></p>
+<div id="metrics"></div>
+<div class="grid">
+<section class="box queue"><div class="bar"><h2>Review queue</h2><select id="domain" aria-label="Business domain"></select></div><div id="queue"></div></section>
+<section id="detail" class="box pad">
+<div class="bar"><small id="riskId"></small><span id="signal"></span></div>
+<h2 id="name"></h2><p id="owner"></p>
+<div id="rating"></div>
+<div class="bar trend"><h3 id="indicator"></h3><strong id="value"></strong></div>
+<div id="plot" role="img"></div>
+<p id="threshold"></p>
+<div class="bar sub"><h3>Control findings</h3><strong id="backlog"></strong></div>
+<div id="findings"></div>
+<div class="bar sub"><h3>Challenge questions</h3><span id="model"></span></div>
+<div id="questions"></div>
+<div class="bar sub"><button class="primary" id="review">Record review</button><span id="state"></span></div>
+<div id="history"></div>
+</section></div>
+<section class="box pad bottom"><div><small>MANAGEMENT ASSESSMENTS</small><h2>Residual risk matrix</h2>
+<p>Each number counts risks in the selected domain. Choose an occupied cell to inspect the records.</p>
+<div id="legend"></div><div id="cell"></div></div><div id="matrix" aria-label="Likelihood by impact"></div></section>
+<footer>For demonstration with fictional records only. Changes stay in this tab. Export before refreshing.</footer>
+</main>
+<dialog id="editor"><form id="save">
+<small>REVIEWER WORKFLOW</small><h2 id="reviewTitle"></h2>
+<p id="step"></p><label>Reviewer ID<input id="actor" required maxlength="40" pattern="[a-zA-Z0-9_.\-]+"></label>
+<label>Decision<select id="decision"></select></label>
+<label>Rationale and next action<textarea required id="reason" rows="4" maxlength="800" minlength="8"></textarea></label>
+<p>Saving records your decision locally. It does not change management's score or send a message.</p>
+<div class="bar"><button type="button" id="cancel">Cancel</button><button class="primary">Save review</button></div></form></dialog>
+<dialog id="report"><div class="bar"><small>RISK COMMITTEE</small><button id="close">Close</button></div>
+<h2>Portfolio brief</h2><div id="summary"></div><button id="download" class="primary">Download brief</button></dialog>
+<script src="dashboard.js" defer></script>
+</html>
